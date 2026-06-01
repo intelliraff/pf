@@ -1,0 +1,303 @@
+@import 'tailwindcss';
+
+/* ── Cyberpunk tokens ── */
+:root {
+  --background: #010208;
+  --foreground: #e0f0ff;
+  --muted: #0a1428;
+  --muted-foreground: #6b8cbe;
+  --border: rgba(0,245,255,0.18);
+  --ring: #00f5ff;
+  --radius: 0.5rem;
+
+  --cyan:    #00f5ff;
+  --electric:#0066ff;
+  --purple:  #b400ff;
+  --magenta: #ff00c8;
+  --red:     #ff1a3c;
+  --green:   #00ff88;
+}
+
+@theme inline {
+  --font-sans: 'Space Grotesk', 'Space Grotesk Fallback', sans-serif;
+  --font-mono: 'Space Mono', 'Space Mono Fallback', monospace;
+  --font-display: 'Syne', 'Syne Fallback', sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-cyan: var(--cyan);
+  --color-electric: var(--electric);
+  --color-purple: var(--purple);
+  --color-magenta: var(--magenta);
+  --color-red: var(--red);
+  --color-green: var(--green);
+
+  /* Tailwind color shim so components can use text-cyan-400, text-purple-400 etc. */
+  --color-cyan-400:    #00f5ff;
+  --color-cyan-300:    #67faff;
+  --color-blue-400:    #60a5fa;
+  --color-blue-500:    #3b82f6;
+  --color-blue-950:    #020b22;
+  --color-purple-400:  #c084fc;
+  --color-purple-500:  #a855f7;
+  --color-pink-400:    #f472b6;
+  --color-pink-500:    #ec4899;
+  --color-green-400:   #00ff88;
+  --color-red-500:     #ef4444;
+  --color-yellow-400:  #facc15;
+  --color-slate-300:   #cbd5e1;
+  --color-slate-400:   #94a3b8;
+  --color-slate-500:   #64748b;
+  --color-slate-600:   #475569;
+  --color-slate-700:   #334155;
+  --color-slate-800:   #1e293b;
+  --color-slate-900:   #0f172a;
+  --color-slate-950:   #020617;
+}
+
+/* ===================== BASE ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #010208;
+  color: #e0f0ff;
+  overflow-x: hidden;
+  cursor: none;
+  font-family: var(--font-sans, 'Space Grotesk', sans-serif);
+}
+
+.font-display { font-family: var(--font-display, 'Syne', sans-serif); }
+.font-mono    { font-family: var(--font-mono, 'Space Mono', monospace); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #010208; }
+::-webkit-scrollbar-thumb { background: #0066ff; border-radius: 2px; }
+
+/* ===================== GLOW ===================== */
+.glow-cyan    { text-shadow: 0 0 8px #00f5ff, 0 0 24px #00f5ff88; }
+.glow-purple  { text-shadow: 0 0 8px #b400ff, 0 0 24px #b400ff88; }
+.glow-magenta { text-shadow: 0 0 8px #ff00c8, 0 0 24px #ff00c888; }
+.glow-electric{ text-shadow: 0 0 8px #0066ff, 0 0 24px #0066ff88; }
+.glow-red     { text-shadow: 0 0 8px #ff1a3c, 0 0 24px #ff1a3c88; }
+
+.box-glow-cyan    { box-shadow: 0 0 16px #00f5ff44, 0 0 40px #00f5ff18, inset 0 0 20px #00f5ff08; }
+.box-glow-purple  { box-shadow: 0 0 16px #b400ff44, 0 0 40px #b400ff18, inset 0 0 20px #b400ff08; }
+.box-glow-magenta { box-shadow: 0 0 16px #ff00c844, 0 0 40px #ff00c818, inset 0 0 20px #ff00c808; }
+.box-glow-red     { box-shadow: 0 0 16px #ff1a3c44, 0 0 40px #ff1a3c18; }
+
+/* ===================== GLASS ===================== */
+.glass {
+  background: rgba(0, 20, 50, 0.45);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid rgba(0, 245, 255, 0.18);
+}
+
+/* ===================== GRID ===================== */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0,102,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,102,255,0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ===================== SCANLINES ===================== */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.07) 2px,
+    rgba(0,0,0,0.07) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.blink { animation: blink 1s step-end infinite; }
+
+@keyframes neon-pulse { 0%,100%{opacity:1} 50%{opacity:0.35} }
+.neon-pulse { animation: neon-pulse 2s ease-in-out infinite; }
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+.float { animation: float 4s ease-in-out infinite; }
+
+@keyframes slow-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.slow-spin { animation: slow-spin 20s linear infinite; }
+.slow-spin-rev { animation: slow-spin 15s linear infinite reverse; }
+
+@keyframes border-glow {
+  0%,100%{border-color:rgba(0,245,255,0.4);box-shadow:0 0 12px rgba(0,245,255,0.2);}
+  33%{border-color:rgba(180,0,255,0.4);box-shadow:0 0 12px rgba(180,0,255,0.2);}
+  66%{border-color:rgba(255,0,200,0.4);box-shadow:0 0 12px rgba(255,0,200,0.2);}
+}
+.border-animate { animation: border-glow 4s ease-in-out infinite; }
+
+@keyframes glitch-1 {
+  0%{clip-path:inset(80% -6px 0 0);transform:translate(-2px,-3px)}
+  20%{clip-path:inset(10% -6px 85% 0);transform:translate(3px,2px)}
+  40%{clip-path:inset(50% -6px 30% 0);transform:translate(-1px,1px)}
+  60%{clip-path:inset(20% -6px 60% 0);transform:translate(2px,-2px)}
+  80%{clip-path:inset(70% -6px 10% 0);transform:translate(-3px,1px)}
+  100%{clip-path:inset(40% -6px 40% 0);transform:translate(1px,-1px)}
+}
+@keyframes glitch-2 {
+  0%{clip-path:inset(20% -6px 60% 0);transform:translate(2px,2px)}
+  25%{clip-path:inset(60% -6px 20% 0);transform:translate(-3px,-1px)}
+  50%{clip-path:inset(5% -6px 80% 0);transform:translate(1px,3px)}
+  75%{clip-path:inset(85% -6px 5% 0);transform:translate(-2px,-2px)}
+  100%{clip-path:inset(35% -6px 50% 0);transform:translate(3px,1px)}
+}
+.glitch-layer-1 { animation: glitch-1 0.5s infinite linear alternate-reverse; }
+.glitch-layer-2 { animation: glitch-2 0.5s 0.12s infinite linear alternate-reverse; }
+
+@keyframes fill-bar { from{width:0%} }
+.skill-bar { animation: fill-bar 1.6s ease-out forwards; }
+
+@keyframes orbit {
+  from{transform:rotate(0deg) translateX(var(--orbit-r,80px)) rotate(0deg)}
+  to{transform:rotate(360deg) translateX(var(--orbit-r,80px)) rotate(-360deg)}
+}
+.orbit { animation: orbit var(--orbit-dur,6s) linear infinite; }
+
+@keyframes data-stream {
+  0%{opacity:0;transform:translateY(-20px)}
+  20%{opacity:1}
+  80%{opacity:1}
+  100%{opacity:0;transform:translateY(20px)}
+}
+.data-stream { animation: data-stream 3s ease-in-out infinite; }
+
+@keyframes matrix-fall {
+  0%   { transform: translateY(-100%); opacity: 1; }
+  85%  { opacity: 0.8; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.radar-sweep { animation: radar-sweep 3s linear infinite; }
+
+@keyframes ping-neon {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  70%  { transform: scale(2.2); opacity: 0; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.ping-neon { animation: ping-neon 1.8s ease-out infinite; }
+
+/* ===================== HOLOGRAPHIC SHINE ===================== */
+@keyframes holo-shine {
+  0%   { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  10%  { opacity: 0.6; }
+  50%  { transform: translateX(0%) skewX(-20deg); opacity: 0.3; }
+  90%  { opacity: 0.5; }
+  100% { transform: translateX(120%) skewX(-20deg); opacity: 0; }
+}
+.holo-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255,255,255,0.04) 45%,
+    rgba(0,245,255,0.12) 50%,
+    rgba(180,0,255,0.08) 55%,
+    transparent 70%
+  );
+  animation: holo-shine 6s ease-in-out infinite;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ===================== CAPSULE BUTTON ===================== */
+.btn-capsule {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  padding: 0.6rem 1.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn-capsule:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+.btn-capsule::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at 50% -20%, rgba(0,245,255,0.18) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-capsule:hover::before { opacity: 1; }
+
+@keyframes energy-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(0,245,255,0.25), 0 0 12px rgba(0,245,255,0.15); }
+  50%      { box-shadow: 0 0 0 6px rgba(0,245,255,0),  0 0 24px rgba(0,245,255,0.3); }
+}
+.btn-capsule-cyan {
+  border: 1px solid rgba(0,245,255,0.45);
+  background: rgba(0,245,255,0.06);
+  color: #00f5ff;
+  animation: energy-pulse 2.5s ease-in-out infinite;
+}
+.btn-capsule-cyan:hover {
+  background: rgba(0,245,255,0.14);
+  box-shadow: 0 0 28px rgba(0,245,255,0.35);
+}
+
+@keyframes energy-pulse-purple {
+  0%,100% { box-shadow: 0 0 0 0 rgba(180,0,255,0.25), 0 0 12px rgba(180,0,255,0.15); }
+  50%      { box-shadow: 0 0 0 6px rgba(180,0,255,0),  0 0 24px rgba(180,0,255,0.3); }
+}
+.btn-capsule-purple {
+  border: 1px solid rgba(180,0,255,0.45);
+  background: rgba(180,0,255,0.06);
+  color: #c084fc;
+  animation: energy-pulse-purple 2.5s ease-in-out infinite 1.25s;
+}
+.btn-capsule-purple:hover {
+  background: rgba(180,0,255,0.14);
+  box-shadow: 0 0 28px rgba(180,0,255,0.35);
+}
+
+/* ===================== CURSOR ===================== */
+.cursor-outer {
+  width: 32px; height: 32px;
+  border: 1.5px solid rgba(0,245,255,0.85);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 12px #00f5ff88;
+  transition: transform 0.06s ease, width 0.2s, height 0.2s, border-color 0.2s;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: #00f5ff;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 8px #00f5ff;
+}
